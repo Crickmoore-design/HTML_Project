@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gyan Kenneth | Aspiring Security Engineer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --accent-color: #38bdf8;
+            --accent-hover: #0ea5e9;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --border-color: #334155;
+            --max-width: 1100px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 1.25rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+
+        /* Container Utilities */
+        section {
+            padding: 6rem 2rem 4rem 2rem;
+            max-width: var(--max-width);
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 2.5rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background-color: var(--accent-color);
+            border-radius: 2px;
+        }
+
+        /* Hero Section */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 4rem;
+            min-height: 85vh;
+            padding-top: 8rem;
+        }
+
+        .hero-content {
+            flex: 1;
+        }
+
+        .hero-subtitle {
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--accent-color);
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.02em;
+        }
+
+        .hero-description {
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+            margin-bottom: 1.5rem;
+            max-width: 540px;
+        }
+
+        .hero-image-container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 1.75rem;
+            border-radius: 6px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background-color: var(--accent-color);
+            color: var(--bg-color);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(255,255,255,0.05);
+            border-color: var(--text-secondary);
+        }
+
+        /* About Section */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 3fr 2fr;
+            gap: 4rem;
+        }
+
+        .about-text p {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+        }
+
+        .pillars-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.25rem;
+        }
+
+        .pillar-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 1.25rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .pillar-card h4 {
+            color: var(--accent-color);
+            font-size: 1rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .pillar-card p {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        /* Projects Section */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.75rem;
+        }
+
+        .project-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-color);
+        }
+
+        .project-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.25rem;
+        }
+
+        .project-icon {
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--accent-color);
+            font-size: 1.5rem;
+        }
+
+        .github-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .github-link:hover {
+            color: var(--accent-color);
+        }
+
+        .project-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            color: var(--text-primary);
+        }
+
+        .project-desc {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+
+        .project-tech {
+            display: flex;
+            gap: 0.75rem;
+            list-style: none;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            color: var(--accent-color);
+            flex-wrap: wrap;
+        }
+
+        /* Skills Section */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .skill-category {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 2rem;
+            border-radius: 12px;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .skill-category:hover {
+            transform: translateY(-4px);
+            border-color: rgba(56, 189, 248, 0.4);
+        }
+
+        .skill-category h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1.25rem;
+            color: var(--accent-color);
+            font-family: 'JetBrains Mono', monospace;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .skill-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .skill-list li {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .skill-list li::before {
+            content: "▹";
+            color: var(--accent-color);
+        }
+
+        /* Contact Section */
+        .contact {
+            text-align: center;
+            padding-bottom: 8rem;
+        }
+
+        .contact-box {
+            max-width: 600px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border: 1px solid var(--border-color);
+            padding: 3rem 2rem;
+            border-radius: 16px;
+        }
+
+        .contact-box p {
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+        }
+
+        .contact-details {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            margin-bottom: 2rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.95rem;
+        }
+
+        .contact-item {
+            color: var(--text-primary);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .contact-item:hover {
+            color: var(--accent-color);
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid var(--border-color);
+            padding: 2rem;
+            text-align: center;
+            color: var(--text-secondary);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 968px) {
+            .hero {
+                flex-direction: column-reverse;
+                text-align: center;
+                gap: 3rem;
+                justify-content: center;
+                min-height: auto;
+            }
+
+            .hero-description {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="logo">GK_]</a>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#projects">Labs & Projects</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <span class="hero-subtitle">Hi, my name is</span>
+            <h1 class="hero-title">Gyan Kenneth.</h1>
+            <p class="hero-description" style="font-style: italic; color: var(--accent-color); font-size: 1.15rem; margin-bottom: 1.5rem;">
+                "An aspiring Security Engineer and ALX Cyber Security learner passionate about securing systems and solving digital challenges."
+            </p>
+            <p class="hero-description">
+                He is building a personal brand centered on integrity, growth, leadership, and innovation while developing deep technical skills in cybersecurity, defensive systems architecture, and scripting.
+            </p>
+            <div class="hero-buttons">
+                <a href="https://youtube.com/shorts/NXAm6CpJ0NQ?si=_gUmAWDONO_lcg8t" target="_blank" class="btn btn-primary">▶ Watch Elevator Pitch</a>
+                <a href="#projects" class="btn btn-secondary">View Deployments</a>
+            </div>
+        </div>
+        <div class="hero-image-container">
+            <div style="position: relative; width: 320px; height: 320px; margin: 0 auto;">
+                <div style="position: absolute; top: 15px; left: 15px; width: 320px; height: 320px; border: 2px solid var(--accent-color); border-radius: 16px; z-index: 1; box-sizing: border-box;"></div>
+                <img src="images/profile.jpeg" alt="Gyan Kenneth" style="position: absolute; top: 0; left: 0; width: 320px; height: 320px; object-fit: cover; border-radius: 16px; z-index: 2; box-shadow: 0 20px 40px rgba(0,0,0,0.3); box-sizing: border-box;">
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <h2 class="section-title">About Me</h2>
+        <div class="about-grid">
+            <div class="about-text">
+                <p>
+                    I am highly passionate about defending infrastructure, analyzing vulnerabilities, and developing scalable security controls. As an active <strong>ALX Cyber Security scholar</strong>, I combine continuous system-level study with practical incident methodologies to build secure technical spaces.
+                </p>
+                <p>
+                    To me, cybersecurity is not about being completely flawless from day one—it is about a disciplined focus on continuous learning, adaptation, and improving operational problem-solving skills every single day.
+                </p>
+                <p style="border-left: 3px solid var(--accent-color); padding-left: 1rem; font-style: italic; color: var(--text-secondary);">
+                    <strong>Fun Fact:</strong> Beyond engineering protocols, I don't joke with gari and beans! I love sharing knowledge to inspire everyone around me and help them understand their true capabilities.
+                </p>
+            </div>
+            <div class="pillars-container">
+                <div class="pillars-grid">
+                    <div class="pillar-card">
+                        <h4>Integrity</h4>
+                        <p>Core ethical alignment in security operations</p>
+                    </div>
+                    <div class="pillar-card">
+                        <h4>Growth</h4>
+                        <p>Committed to relentless continuous learning</p>
+                    </div>
+                    <div class="pillar-card">
+                        <h4>Leadership</h4>
+                        <p>Empowering peers and driving team initiatives</p>
+                    </div>
+                    <div class="pillar-card">
+                        <h4>Innovation</h4>
+                        <p>Solving complex issues with unique solutions</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <h2 class="section-title">Security Lab Deployments</h2>
+        <div class="projects-grid">
+            
+            <div class="project-card">
+                <div class="project-header">
+                    <span class="project-icon">📁 Lab_01</span>
+                    <a href="https://github.com/gyankenneth22-lang/Security-lab-Repository-" target="_blank" class="github-link">view repo ↗</a>
+                </div>
+                <h3 class="project-title">Network Reconnaissance & Telemetry</h3>
+                <p class="project-desc">Explored core mapping methodologies tracking host discovery matrices, port tracking telemetry setups, and active system scanning frameworks inside testing environments.</p>
+                <ul class="project-tech">
+                    <li>Wireshark</li>
+                    <li>Nmap</li>
+                    <li>Recon</li>
+                </ul>
+            </div>
+
+            <div class="project-card">
+                <div class="project-header">
+                    <span class="project-icon">📁 Lab_02</span>
+                    <a href="https://github.com/gyankenneth22-lang/Security-lab-Repository-" target="_blank" class="github-link">view repo ↗</a>
+                </div>
+                <h3 class="project-title">Vulnerability Detection & Firewalls</h3>
+                <p class="project-desc">Configured functional rulesets inside system access lists, auditing common vector flaws and patching open service endpoints against common network scripts.</p>
+                <ul class="project-tech">
+                    <li>Kali Linux</li>
+                    <li>ACLs</li>
+                    <li>Threat Assessment</li>
+                </ul>
+            </div>
+
+            <div class="project-card">
+                <div class="project-header">
+                    <span class="project-icon">📁 Lab_03</span>
+                    <a href="https://github.com/gyankenneth22-lang/Security-lab-Repository-" target="_blank" class="github-link">view repo ↗</a>
+                </div>
+                <h3 class="project-title">Linux Secure IAM Configurations</h3>
+                <p class="project-desc">Implemented robust identity and access management permissions within Linux systems, restricting excessive root administrative executions via granular controls.</p>
+                <ul class="project-tech">
+                    <li>Linux Bash</li>
+                    <li>IAM Rules</li>
+                    <li>Sys Security</li>
+                </ul>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="skills">
+        <h2 class="section-title">Skill Pillars</h2>
+        <div class="skills-grid">
+            <div class="skill-category">
+                <h3>[//] Cyber Security</h3>
+                <ul class="skill-list">
+                    <li>Threat Vector Analysis</li>
+                    <li>System Vulnerability Assessment</li>
+                    <li>Network Security Architecture</li>
+                    <li>ALX Lab Methodologies</li>
+                </ul>
+            </div>
+            <div class="skill-category">
+                <h3>&lt;/&gt; Development</h3>
+                <ul class="skill-list">
+                    <li>Secure Coding Fundamentals</li>
+                    <li>Scripting & Automation</li>
+                    <li>Problem Solving Analysis</li>
+                    <li>Technical Documentation</li>
+                </ul>
+            </div>
+            <div class="skill-category">
+                <h3>{..} Leadership</h3>
+                <ul class="skill-list">
+                    <li>Student Initiative Direction</li>
+                    <li>Team Performance Management</li>
+                    <li>Cross-functional Communication</li>
+                    <li>Project Strategy Planning</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <div class="contact-box">
+            <h2 style="font-size: 2rem; margin-bottom: 1rem;">Let's Connect</h2>
+            <p>I'm always open to discussing defensive engineering operations, vulnerability workflows, or technical roles. Reach out directly below!</p>
+            
+            <div class="contact-details">
+                <a href="tel:0592191319" class="contact-item">📞 Phone: 0592191319</a>
+                <a href="https://www.linkedin.com/in/kenneth-gyan-8b4b183a1?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" class="contact-item">🔗 LinkedIn: Kenneth Gyan</a>
+            </div>
+
+            <a href="https://www.linkedin.com/in/kenneth-gyan-8b4b183a1?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" class="btn btn-primary">Connect on LinkedIn</a>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Gyan Kenneth. Built for growth and impact.</p>
+    </footer>
+
+</body>
+</html>
